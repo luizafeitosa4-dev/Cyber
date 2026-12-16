@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberQuest | Segurança em Redes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090611;--panel:#130d22;--panel2:#1b1230;--purple:#9b5cff;--violet:#7138d8;--pink:#d66bff;--text:#f4efff;--muted:#b8a9d2;--line:#392653;--green:#39d98a;--red:#ff5d83}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:26px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 10%,#28104b 0,transparent 36%),radial-gradient(ellipse at 90% 85%,#241044 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+.shell{width:min(850px,100%);border:1px solid #54357a;border-radius:24px;overflow:hidden;background:linear-gradient(145deg,#170e29f5,#0e0919f5);box-shadow:0 0 55px #8d42ff24,0 22px 70px #0008}
+header{padding:30px 34px 26px;background:linear-gradient(110deg,#24103f,#32145a 58%,#1a1030);border-bottom:1px solid #59377e;position:relative}
+header:after{content:"";position:absolute;right:32px;top:28px;width:82px;height:82px;border:1px solid #b77aff66;border-radius:22px;transform:rotate(12deg);box-shadow:inset 0 0 25px #a34dff22,0 0 25px #a34dff22}
+.brand{font:700 11px Orbitron,sans-serif;letter-spacing:2px;color:#d6b6ff;text-transform:uppercase}
+h1{font:800 clamp(25px,5vw,38px) Orbitron,sans-serif;line-height:1.2;margin:12px 0 9px;max-width:620px}
+header p{color:#d3c3e9;margin:0;line-height:1.6;max-width:650px;font-size:14px}
+main{padding:30px 34px 34px}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700}
+.stat{display:flex;align-items:center;gap:8px;background:#211533;border:1px solid #432b60;border-radius:30px;padding:9px 13px}
+.stat b{color:#fff}
+.progress-wrap{height:8px;background:#2a1b3b;border-radius:20px;margin:18px 0 27px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:0 0 14px #a65cff;transition:width .3s}
+.topic{display:inline-flex;align-items:center;gap:8px;border:1px solid #68439a;background:#26153d;color:#d9baff;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:17px}
+h2{font-size:clamp(18px,3vw,22px);line-height:1.5;margin:0 0 22px;font-weight:700}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{min-height:78px;display:flex;align-items:flex-start;gap:13px;text-align:left;padding:16px;border-radius:14px;border:1px solid #493263;background:linear-gradient(145deg,#211532,#171023);color:var(--text);font:500 14px/1.5 Inter,Arial,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;box-shadow:0 5px 15px #0002}
+.answer:hover:not(:disabled){transform:translateY(-2px);border-color:#b477ff;background:#2a1942;box-shadow:0 0 18px #9b5cff20}
+.letter{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#382052;color:#e2caff;font:800 13px Orbitron,sans-serif;border:1px solid #67418c}
+.answer.correct{border-color:var(--green);background:#103324}.answer.correct .letter{background:#17643f;color:white;border-color:#39d98a}
+.answer.wrong{border-color:var(--red);background:#3a1425}.answer.wrong .letter{background:#842542;color:white;border-color:var(--red)}
+.answer:disabled{cursor:default;opacity:.94}
+.feedback{display:none;margin-top:19px;padding:16px;border-radius:13px;border:1px solid;line-height:1.6;font-size:14px}
+.feedback.show{display:block}.feedback.good{background:#102d21;border-color:#237b50;color:#c6ffdf}.feedback.bad{background:#351323;border-color:#91334f;color:#ffd0dc}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+button.action{border:1px solid #5b3b7d;border-radius:12px;padding:13px 18px;font:700 13px Inter,sans-serif;cursor:pointer;transition:.15s}
+.secondary{background:#211630;color:#d9c9ee}.primary{background:linear-gradient(100deg,#7138d8,#a04bdf);border-color:#b77aff!important;color:white;box-shadow:0 6px 20px #813de344}
+.primary:hover:not(:disabled){filter:brightness(1.13);transform:translateY(-1px)}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center;padding:14px 0 4px}.result .score{font:800 64px Orbitron,sans-serif;color:#c18aff;text-shadow:0 0 25px #9b5cff66;margin:22px 0}
+.result h2{font:700 23px Orbitron,sans-serif}.result p{color:var(--muted);line-height:1.6}
+.review{text-align:left;background:#1a1128;border:1px solid #432b60;border-radius:14px;padding:18px;margin-top:23px}.review h3{font:700 14px Orbitron,sans-serif;color:#d8baff}.review p{font-size:13px;margin:13px 0}
+footer{text-align:center;color:#8e7ba9;font-size:11px;padding:0 20px 22px}
+[hidden]{display:none!important}
+@media(max-width:620px){header{padding:25px 21px}header:after{width:54px;height:54px;right:20px;top:23px}main{padding:24px 20px}.answers{grid-template-columns:1fr}.answer{min-height:65px}.actions{flex-direction:column-reverse}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand">✦ CyberQuest // Training Mode</div>
+ <h1>SEGURANÇA EM REDES</h1>
+ <p>Prepare-se para o desafio. Escolha uma alternativa em cada questão e teste seus conhecimentos em defesa cibernética.</p>
+</header>
+<main>
+ <section id="quiz">
+  <div class="stats">
+   <div class="stat">⚡ <span id="counter">Questão 1/10</span></div>
+   <div class="stat">🏆 <span>Acertos: <b id="scoreLive">0</b></span></div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="topic"><span>◈</span><span id="topic"></span></div>
+  <h2 id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions">
+   <button class="action secondary" id="restart" type="button">↻ Reiniciar</button>
+   <button class="action primary" id="next" type="button" disabled>Confirmar resposta →</button>
+  </div>
+ </section>
+ <section id="result" class="result" hidden></section>
+</main>
+<footer>◆ CYBERQUEST • SIMULADO DE ESTUDO • 10 QUESTÕES</footer>
+</div>
+<script>
+const questions=[
+{topic:"Políticas de Segurança",q:"Uma Política de Segurança da Informação (PSI) tem como principal finalidade:",a:["Definir regras, responsabilidades e diretrizes para proteger as informações da organização.","Substituir todos os mecanismos técnicos de segurança.","Permitir que cada funcionário escolha livremente como tratar os dados.","Garantir que não ocorram incidentes em nenhuma circunstância."],c:0,e:"A PSI estabelece diretrizes e responsabilidades para orientar o uso, a proteção e o gerenciamento das informações."},
+{topic:"Princípios da Segurança",q:"O princípio da confidencialidade busca assegurar que:",a:["Os dados estejam sempre disponíveis, mesmo durante manutenções.","As informações sejam acessadas apenas por pessoas ou sistemas autorizados.","Toda informação seja alterada livremente pelos usuários.","Os dados sejam armazenados sem qualquer controle de acesso."],c:1,e:"Confidencialidade significa impedir o acesso ou a divulgação não autorizada das informações."},
+{topic:"Legislação Brasileira • LGPD",q:"De acordo com a Lei Geral de Proteção de Dados Pessoais (LGPD), dado pessoal é:",a:["Somente a informação financeira de uma empresa.","Qualquer informação relacionada a pessoa natural identificada ou identificável.","Apenas uma senha utilizada em sistemas públicos.","Qualquer informação técnica que não se relacione a pessoas."],c:1,e:"A LGPD considera dado pessoal a informação relacionada a pessoa natural identificada ou identificável, como nome, CPF ou endereço."},
+{topic:"Legislação Brasileira • Marco Civil",q:"Entre os princípios previstos no Marco Civil da Internet (Lei nº 12.965/2014), está:",a:["A obrigação de divulgar publicamente todas as comunicações dos usuários.","A neutralidade de rede, nos termos da legislação.","A autorização para monitorar qualquer usuário sem fundamento legal.","A eliminação do direito à privacidade no ambiente digital."],c:1,e:"O Marco Civil estabelece princípios como liberdade de expressão, proteção da privacidade e neutralidade de rede."},
+{topic:"Sistemas de Detecção • IDS",q:"Qual é a função principal de um IDS (Intrusion Detection System)?",a:["Detectar atividades suspeitas ou possíveis intrusões e gerar alertas.","Criptografar automaticamente todos os arquivos da rede.","Substituir o roteador e distribuir endereços IP.","Impedir obrigatoriamente todo tráfego considerado suspeito."],c:0,e:"O IDS monitora eventos e tráfego em busca de indícios de ataques. Em geral, sua função é detectar e alertar."},
+{topic:"Sistemas de Prevenção • IPS",q:"Em comparação com um IDS tradicional, um IPS se destaca por:",a:["Apenas registrar eventos depois que o incidente termina.","Atuar em linha e poder bloquear tráfego identificado como malicioso.","Dispensar atualizações e configurações de segurança.","Controlar exclusivamente a temperatura dos equipamentos."],c:1,e:"O IPS pode atuar automaticamente para bloquear ou descartar tráfego malicioso, conforme as regras configuradas."},
+{topic:"IDS e IPS",q:"Uma equipe deseja identificar comportamentos suspeitos e receber alertas, sem que o sistema bloqueie automaticamente o tráfego. Qual solução atende melhor?",a:["IDS em modo de monitoramento.","IPS configurado para bloquear todo tráfego desconhecido.","Servidor DHCP.","Sistema de cópias de segurança."],c:0,e:"O IDS é adequado quando a prioridade é monitorar e alertar. A equipe pode analisar os avisos e decidir quais ações tomar."},
+{topic:"Métodos de Defesa • Firewall",q:"Um firewall de rede é utilizado principalmente para:",a:["Controlar o tráfego de entrada e saída conforme regras de segurança.","Aumentar fisicamente a velocidade dos cabos de rede.","Criar cópias de segurança dos computadores.","Substituir a necessidade de autenticação dos usuários."],c:0,e:"O firewall aplica regras para permitir ou bloquear comunicações, ajudando a controlar o acesso entre redes."},
+{topic:"Métodos de Defesa • VLAN",q:"Qual é uma vantagem de utilizar VLANs para separar a rede administrativa da rede de visitantes?",a:["Todos os dispositivos passam a compartilhar os mesmos privilégios.","A segmentação ajuda a limitar a comunicação entre grupos de dispositivos.","A rede deixa de precisar de senhas.","A conexão com a internet torna-se impossível."],c:1,e:"VLANs permitem segmentar logicamente uma rede. Com regras adequadas entre segmentos, é possível reduzir acessos desnecessários e limitar riscos."},
+{topic:"Métodos de Defesa • Autenticação",q:"A autenticação multifator (MFA) aumenta a segurança porque:",a:["Exige dois ou mais fatores diferentes para confirmar a identidade do usuário.","Permite que todos utilizem a mesma senha.","Remove a necessidade de controlar permissões.","Torna desnecessária a atualização dos sistemas."],c:0,e:"A MFA combina fatores de categorias diferentes, dificultando acessos indevidos quando uma senha é descoberta."}
+];
+let current=0,selected=null,correct=0,log=[];
+const el=id=>document.getElementById(id);
+function render(){
+ const item=questions[current];selected=null;
+ el("counter").textContent=`Questão ${current+1}/10`;el("scoreLive").textContent=correct;
+ el("progress").style.width=`${current/10*100}%`;el("topic").textContent=item.topic;el("question").textContent=item.q;
+ el("feedback").className="feedback";el("feedback").textContent="";
+ el("next").disabled=true;el("next").textContent="Confirmar resposta →";
+ el("answers").innerHTML="";
+ item.a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="answer";
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+  const txt=document.createElement("span");txt.textContent=answer;b.append(letter,txt);
+  b.addEventListener("click",()=>choose(i));el("answers").appendChild(b);
+ });
+}
+function choose(i){
+ if(selected!==null)return;selected=i;const item=questions[current],hit=i===item.c;if(hit)correct++;
+ log.push({q:item.q,chosen:i,correct:item.c,hit});
+ [...el("answers").children].forEach((b,n)=>{b.disabled=true;if(n===item.c)b.classList.add("correct");if(n===i&&!hit)b.classList.add("wrong");});
+ el("scoreLive").textContent=correct;
+ el("feedback").className=`feedback show ${hit?"good":"bad"}`;
+ el("feedback").innerHTML=`<strong>${hit?"✓ Correto!":"✕ Resposta incorreta."}</strong><br>${item.e}`;
+ el("next").disabled=false;el("next").textContent=current===9?"Ver resultado final ★":"Próxima questão →";
+}
+function finish(){
+ el("quiz").hidden=true;el("result").hidden=false;const pct=correct*10;
+ const phrase=pct>=80?"NÍVEL AVANÇADO!":pct>=60?"BOM DESEMPENHO!":"CONTINUE TREINANDO!";
+ el("result").innerHTML=`<div class="brand">✦ MISSÃO CONCLUÍDA</div><div class="score">${correct}/10</div><h2>${phrase}</h2><p>Você acertou ${correct} de 10 questões.<br>Aproveitamento: <b style="color:#d7b5ff">${pct}%</b></p><div class="review"><h3>◈ RELATÓRIO DA MISSÃO</h3>${log.map((r,i)=>`<p><b>${i+1}. ${r.hit?"✓ ACERTOU":"✕ ERROU"}</b> — ${r.q}<br><span style="color:#c2afd9">Alternativa correta: ${String.fromCharCode(65+r.correct)}</span></p>`).join("")}</div><div class="actions" style="justify-content:center"><button class="action primary" id="again">↻ Jogar novamente</button></div>`;
+ el("again").addEventListener("click",reset);
+}
+function reset(){current=0;selected=null;correct=0;log=[];el("quiz").hidden=false;el("result").hidden=true;render();}
+el("next").addEventListener("click",()=>{if(selected===null)return;if(current<9){current++;render();}else finish();});
+el("restart").addEventListener("click",reset);render();
+</script>
+</body>
+</html>
